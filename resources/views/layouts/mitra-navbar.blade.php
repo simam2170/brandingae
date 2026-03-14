@@ -78,11 +78,16 @@
                 </svg>
             </button>
 
+
             <!-- Separator -->
             <div class="hidden lg:block w-px h-6 transition-colors" :class="scrolled ? 'bg-gray-200' : 'bg-white/30'">
             </div>
 
+
             <!-- Mitra Dropdown (Avatar) -->
+
+
+
             <div class="relative" x-data="{ open: false }">
                 <button @click="open = !open" class="flex items-center gap-3 transition-opacity hover:opacity-80">
                     <div class="hidden text-right xl:block">
@@ -198,6 +203,8 @@
                 $mobileActive = 'text-primary dark:text-primary-400 font-bold bg-primary/10 dark:bg-primary-900/20';
                 $mobileHover = 'text-gray-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary-400 hover:bg-primary/5 dark:hover:bg-primary/10';
             @endphp
+
+            <div class="h-px my-2 bg-gray-100 dark:bg-slate-700"></div>
 
             <a href="{{ route('mitra.dashboard') }}" @click="mobileOpen=false"
                 class="block py-3 px-4 rounded-xl {{ request()->routeIs('mitra.dashboard') ? $mobileActive : $mobileHover }}">

@@ -215,9 +215,13 @@ Route::prefix('mitra')->name('mitra.')->group(function () {
         Route::get('/pesanan', [\App\Http\Controllers\Mitra\PesananController::class, 'index'])->name('pesanan');
         Route::get('/pesanan/{id}', [\App\Http\Controllers\Mitra\PesananController::class, 'show'])->name('pesanan.show');
         Route::post('/pesanan/{id}/complete', [\App\Http\Controllers\Mitra\PesananController::class, 'complete'])->name('pesanan.complete');
+        Route::post('/pesanan/{id}/post', [\App\Http\Controllers\Mitra\PesananController::class, 'storePost'])->name('pesanan.post');
 
         Route::get('/pendapatan', [\App\Http\Controllers\Mitra\PendapatanController::class, 'index'])->name('pendapatan');
         Route::post('/withdraw', [\App\Http\Controllers\Mitra\PendapatanController::class, 'withdraw'])->name('withdraw');
+
+        // Notifikasi
+        Route::post('/notifications/mark-as-read', [\App\Http\Controllers\Mitra\NotificationController::class, 'markAsRead'])->name('notifications.markAsRead');
 
         Route::post('/logout', [MitraAuthController::class, 'logout'])->name('logout');
     });
@@ -260,4 +264,5 @@ Route::middleware(['auth:admin'])->prefix('admin')->name('admin.')->group(functi
     Route::get('/chat-hub/conversations', [App\Http\Controllers\SupportChatController::class, 'adminGetConversations'])->name('chat.conversations');
     Route::get('/chat-hub/{id}/messages', [App\Http\Controllers\SupportChatController::class, 'adminGetMessages'])->name('chat.messages');
     Route::post('/chat-hub/{id}/reply', [App\Http\Controllers\SupportChatController::class, 'adminReply'])->name('chat.reply');
+    Route::get('/laporan-konten', [App\Http\Controllers\Admin\OrderPostController::class, 'index'])->name('order-posts.index');
 });

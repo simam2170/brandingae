@@ -41,7 +41,8 @@ class SearchController extends Controller
                 $q->where(function ($inner) use ($query) {
                     $inner->where('nama_layanan', 'like', "%{$query}%")
                         ->orWhere('kategori', 'like', "%{$query}%")
-                        ->orWhere('deskripsi', 'like', "%{$query}%");
+                        ->orWhere('deskripsi', 'like', "%{$query}%")
+                        ->orWhereRaw('LOWER(detail_klasifikasi) like LOWER(?)', ["%{$query}%"]);
                 });
             })
             ->when($bidangUsahaId, function ($q) use ($bidangUsahaId) {

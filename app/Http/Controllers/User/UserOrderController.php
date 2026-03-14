@@ -12,6 +12,7 @@ use App\Models\CartItem;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
+use App\Notifications\NewOrderNotification;
 
 class UserOrderController extends Controller
 {
@@ -118,6 +119,7 @@ class UserOrderController extends Controller
                     'metode_pembayaran' => $metodePembayaran,
                     'expired_at' => now()->addHour(),
                     'catatan' => $request->input('user.note', '-'),
+                    'whatsapp' => $request->input('user.whatsapp'),
                 ]);
 
                 foreach ($groupData as $d) {
@@ -138,6 +140,11 @@ class UserOrderController extends Controller
                 }
 
                 $orders[] = $order;
+
+                // Trigger NewOrderNotification
+                if ($order->mitra) {
+                    $order->mitra->notify(new NewOrderNotification($order));
+                }
             }
         } catch (\Throwable $e) {
             Log::error('Checkout Error: ' . $e->getMessage(), [
@@ -167,7 +174,7 @@ class UserOrderController extends Controller
     {
         $user = $this->getUser();
         $order = Order::where('user_id', $user->id)
-            ->with(['layanan', 'mitra', 'items.layanan'])
+            ->with(['layanan', 'mitra', 'items.layanan', 'orderPost'])
             ->findOrFail($id);
 
         return view('user.invoice', compact('order', 'user'));

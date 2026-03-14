@@ -22,6 +22,7 @@ class Order extends Model
         'metode_pembayaran',
         'expired_at',
         'catatan',
+        'whatsapp',
         'reviewed_at',
         'bukti_pembayaran',
         'catatan_admin',
@@ -56,6 +57,11 @@ class Order extends Model
     public function review()
     {
         return $this->hasOne(Review::class, 'order_id');
+    }
+
+    public function orderPost()
+    {
+        return $this->hasOne(OrderPost::class);
     }
 
     public function scopeCompleted($query)

@@ -40,7 +40,7 @@
         </div>
 
         <!-- Stats Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
             <!-- Total Clients -->
             <div
                 class="bg-white dark:bg-slate-800 p-6 rounded-xl border border-slate-100 dark:border-slate-700 shadow-sm hover:shadow-md transition-shadow group">
@@ -48,7 +48,8 @@
                     <div>
                         <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Total Mitra</p>
                         <p class="text-2xl font-bold text-slate-800 dark:text-slate-100 mt-1">
-                            {{ number_format($totalMitras) }}</p>
+                            {{ number_format($totalMitras) }}
+                        </p>
                     </div>
                     <div
                         class="p-3 rounded-full bg-primary-50 dark:bg-primary-900/20 text-primary-600 dark:text-primary-400 group-hover:bg-primary-100 transition-colors">
@@ -59,16 +60,6 @@
                         </svg>
                     </div>
                 </div>
-                <div class="mt-4 flex items-center text-sm">
-                    <span class="text-emerald-500 font-medium flex items-center gap-1">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
-                        </svg>
-                        +12%
-                    </span>
-                    <span class="text-slate-400 dark:text-slate-500 ml-2">from last month</span>
-                </div>
             </div>
 
             <!-- Total Users -->
@@ -78,7 +69,8 @@
                     <div>
                         <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Total Users</p>
                         <p class="text-2xl font-bold text-slate-800 dark:text-slate-100 mt-1">
-                            {{ number_format($totalUsers) }}</p>
+                            {{ number_format($totalUsers) }}
+                        </p>
                     </div>
                     <div
                         class="p-3 rounded-full bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 group-hover:bg-blue-100 transition-colors">
@@ -89,16 +81,6 @@
                         </svg>
                     </div>
                 </div>
-                <div class="mt-4 flex items-center text-sm">
-                    <span class="text-emerald-500 font-medium flex items-center gap-1">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
-                        </svg>
-                        +5%
-                    </span>
-                    <span class="text-slate-400 dark:text-slate-500 ml-2">from last month</span>
-                </div>
             </div>
 
             <!-- Total Orders -->
@@ -108,7 +90,8 @@
                     <div>
                         <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Total Orders</p>
                         <p class="text-2xl font-bold text-slate-800 dark:text-slate-100 mt-1">
-                            {{ number_format($totalOrders) }}</p>
+                            {{ number_format($totalOrders) }}
+                        </p>
                     </div>
                     <div
                         class="p-3 rounded-full bg-orange-50 dark:bg-orange-900/20 text-orange-600 dark:text-orange-400 group-hover:bg-orange-100 transition-colors">
@@ -118,21 +101,11 @@
                         </svg>
                     </div>
                 </div>
-                <div class="mt-4 flex items-center text-sm">
-                    <span class="text-red-500 font-medium flex items-center gap-1">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6"></path>
-                        </svg>
-                        -2%
-                    </span>
-                    <span class="text-slate-400 dark:text-slate-500 ml-2">from last month</span>
-                </div>
             </div>
 
             <!-- Total Transactions -->
             <div
-                class="bg-white dark:bg-slate-800 p-6 rounded-xl border border-slate-100 dark:border-slate-700 shadow-sm hover:shadow-md transition-shadow group">
+                class="md:col-span-2 lg:col-span-2 bg-white dark:bg-slate-800 p-6 rounded-xl border border-slate-100 dark:border-slate-700 shadow-sm hover:shadow-md transition-shadow group">
                 <div class="flex items-center justify-between">
                     <div>
                         <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Total Revenue</p>
@@ -148,16 +121,6 @@
                             </path>
                         </svg>
                     </div>
-                </div>
-                <div class="mt-4 flex items-center text-sm">
-                    <span class="text-emerald-500 font-medium flex items-center gap-1">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
-                        </svg>
-                        +8%
-                    </span>
-                    <span class="text-slate-400 dark:text-slate-500 ml-2">from last month</span>
                 </div>
             </div>
         </div>
@@ -245,7 +208,8 @@
                                         class="w-10 h-10 rounded-full" alt="">
                                     <div class="flex-1 min-w-0">
                                         <p class="text-sm font-medium text-slate-900 dark:text-slate-100 truncate">
-                                            {{ $mitra->name }}</p>
+                                            {{ $mitra->name }}
+                                        </p>
                                         <p class="text-xs text-slate-500 dark:text-slate-400 truncate">{{ $mitra->email }} •
                                             {{ $mitra->created_at->diffForHumans() }}
                                         </p>
@@ -259,7 +223,7 @@
                                                 </button>
                                             </form>
                                             <button
-                                                class="flex-1 px-3 py-1.5 bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-600 dark:text-slate-300 text-xs font-medium rounded-lg hover:bg-slate-50 dark:hover:bg-slate-600 transition-colors">
+                                                class="flex-1 px-3 py-1.5 bg-red-600 dark:bg-red-700 text-white text-xs font-medium rounded-lg hover:bg-red-700 dark:hover:bg-red-600 transition-colors shadow-sm shadow-red-200">
                                                 Reject
                                             </button>
                                         </div>
@@ -273,11 +237,12 @@
                         @endforelse
                     </div>
                     <div class="p-4 border-t border-slate-100 dark:border-slate-700">
-                        <button class="w-full text-center text-sm font-medium text-primary-600 hover:text-primary-700">
+                        <a href="{{ route('admin.mitras.index', ['status' => 'pending']) }}"
+                            class="block w-full text-center text-sm font-medium text-primary-600 hover:text-primary-700">
                             View All Requests
-                        </button>
+                        </a>
                     </div>
-                </div>
+                </div>s
 
                 <!-- Notifications Preview -->
                 <div

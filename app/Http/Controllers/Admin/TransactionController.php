@@ -7,6 +7,7 @@ use App\Models\Order;
 use App\Models\Withdrawal;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use App\Notifications\PaymentReceivedNotification;
 
 class TransactionController extends Controller
 {
@@ -186,6 +187,9 @@ class TransactionController extends Controller
                 'processed_at' => now(),
                 'admin_note' => $request->admin_note,
             ]);
+
+            // Notify mitra
+            $withdrawal->mitra->notify(new PaymentReceivedNotification($withdrawal));
 
             return redirect()->back()->with('success', 'Withdrawal request approved and proof uploaded.');
         }

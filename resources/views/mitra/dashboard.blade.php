@@ -121,47 +121,178 @@
                         <div class="p-6 text-center text-gray-500 dark:text-slate-400 text-sm">Belum ada pesanan terbaru.</div>
                     @endforelse
                 </div>
-            </div>
+            </div>            {{-- NOTIFIKASI --}}
+            <div x-data="{ showAllNotifModal: false }"
+                 class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700 overflow-hidden flex flex-col">
 
-            {{-- NOTIFIKASI --}}
-            <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700 overflow-hidden">
-                <div class="p-6 border-b border-gray-50 dark:border-slate-700">
-                    <h3 class="font-bold text-gray-800 dark:text-slate-100">Notifikasi</h3>
+                {{-- Card Header --}}
+                <div class="p-6 border-b border-gray-50 dark:border-slate-700 flex justify-between items-center shrink-0">
+                    <div class="flex items-center gap-2">
+                        <h3 class="font-bold text-gray-800 dark:text-slate-100">Notifikasi</h3>
+                        @if($mitra->unreadNotifications->count() > 0)
+                            <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-red-500 text-white text-[10px] font-bold">
+                                {{ $mitra->unreadNotifications->count() > 9 ? '9+' : $mitra->unreadNotifications->count() }}
+                            </span>
+                        @endif
+                    </div>
+                    @if($mitra->unreadNotifications->count() > 0)
+                        <form method="POST" action="{{ route('mitra.notifications.markAsRead') }}">
+                            @csrf
+                            <button type="submit" class="text-xs text-primary hover:underline font-medium">Tandai Semua Dibaca</button>
+                        </form>
+                    @endif
                 </div>
-                <div class="p-0">
-                    <div class="p-6 flex gap-3 bg-blue-50/50 dark:bg-blue-900/10">
-                        <div
-                            class="w-8 h-8 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-lg flex items-center justify-center flex-shrink-0">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
-                                stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                            </svg>
+
+                {{-- Notification List --}}
+                <div class="divide-y divide-gray-50 dark:divide-slate-700/50 overflow-y-auto" style="max-height: 440px;">
+                    @forelse($mitra->notifications()->take(5)->get() as $notification)
+                        @php $isUnread = is_null($notification->read_at); @endphp
+                        <a href="{{ $notification->data['url'] ?? '#' }}"
+                            class="flex gap-3 p-5 transition-all relative
+                                {{ $isUnread
+                                    ? 'bg-primary/5 dark:bg-primary/10 border-l-4 border-l-primary hover:bg-primary/10 dark:hover:bg-primary/20'
+                                    : 'hover:bg-gray-50 dark:hover:bg-slate-700/40 border-l-4 border-l-transparent' }}">
+
+                            {{-- Icon --}}
+                            <div class="mt-0.5 w-9 h-9 rounded-xl flex items-center justify-center shrink-0
+                                {{ $isUnread ? 'bg-primary/10 text-primary dark:text-primary-400' : 'bg-gray-100 dark:bg-slate-700 text-gray-400 dark:text-slate-500' }}">
+                                @if(isset($notification->data['icon']) && $notification->data['icon'] == 'currency-dollar')
+                                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                                @elseif(isset($notification->data['icon']) && $notification->data['icon'] == 'clock')
+                                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                                @else
+                                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                                @endif
+                            </div>
+
+                            {{-- Content --}}
+                            <div class="flex-1 min-w-0">
+                                <p class="text-sm {{ $isUnread ? 'font-bold text-gray-800 dark:text-slate-100' : 'font-medium text-gray-600 dark:text-slate-300' }}">
+                                    {{ $notification->data['title'] ?? $notification->data['message'] ?? 'Notifikasi' }}
+                                </p>
+                                @if(isset($notification->data['title']))
+                                    <p class="text-xs text-gray-500 dark:text-slate-400 mt-0.5 line-clamp-2">
+                                        {{ $notification->data['message'] }}
+                                    </p>
+                                @endif
+                                <p class="text-[11px] text-gray-400 dark:text-slate-500 mt-1.5 flex items-center gap-1">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                    {{ $notification->created_at->diffForHumans() }}
+                                </p>
+                            </div>
+
+                            {{-- Unread dot --}}
+                            @if($isUnread)
+                                <div class="w-2 h-2 rounded-full bg-primary mt-1.5 shrink-0 animate-pulse"></div>
+                            @endif
+                        </a>
+                    @empty
+                        <div class="flex flex-col items-center justify-center py-16 text-center px-6">
+                            <div class="w-14 h-14 bg-gray-100 dark:bg-slate-700 rounded-full flex items-center justify-center mb-3 text-gray-300 dark:text-slate-500">
+                                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                            </div>
+                            <p class="text-sm font-medium text-gray-600 dark:text-slate-300">Belum ada notifikasi</p>
+                            <p class="text-xs text-gray-400 dark:text-slate-500 mt-1">Aktivitas terbaru akan muncul di sini.</p>
                         </div>
-                        <div>
-                            <p class="text-sm font-bold text-gray-800 dark:text-slate-200">Selesaikan Profil Anda</p>
-                            <p class="text-xs text-gray-500 dark:text-slate-400 mt-0.5">Tambahkan nomor rekening agar admin bisa mentransfer
-                                pendapatan Anda.</p>
-                            <a href="{{ route('mitra.profil') }}"
-                                class="text-xs font-bold text-primary mt-2 inline-block">Lengkapi Sekarang →</a>
+                    @endforelse
+                </div>
+
+                {{-- Card Footer: Lihat Semua --}}
+                <div class="p-4 border-t border-gray-50 dark:border-slate-700 mt-auto">
+                    <button @click="showAllNotifModal = true" type="button"
+                        class="w-full py-2 text-center text-sm font-semibold text-primary dark:text-primary-400 hover:bg-primary/5 dark:hover:bg-primary/10 rounded-xl transition-colors focus:outline-none">
+                        Lihat semua notifikasi →
+                    </button>
+                </div>
+
+                {{-- FLOATING MODAL: All Notifications --}}
+                <div x-show="showAllNotifModal" x-cloak
+                     class="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+                    <div @click.away="showAllNotifModal = false"
+                         x-transition:enter="ease-out duration-300"
+                         x-transition:enter-start="opacity-0 scale-95"
+                         x-transition:enter-end="opacity-100 scale-100"
+                         x-transition:leave="ease-in duration-200"
+                         x-transition:leave-start="opacity-100 scale-100"
+                         x-transition:leave-end="opacity-0 scale-95"
+                         class="relative w-full max-w-2xl bg-white dark:bg-slate-800 rounded-2xl shadow-2xl border border-gray-100 dark:border-slate-700 flex flex-col max-h-[85vh] overflow-hidden">
+
+                        {{-- Modal Header --}}
+                        <div class="px-6 py-4 border-b border-gray-100 dark:border-slate-700 flex justify-between items-center shrink-0 bg-gray-50 dark:bg-slate-900/30">
+                            <div>
+                                <h3 class="text-lg font-bold text-gray-800 dark:text-white">Semua Notifikasi</h3>
+                                <p class="text-sm text-gray-500 dark:text-slate-400 mt-0.5">Riwayat semua aktivitas akun Anda</p>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                @if($mitra->unreadNotifications->count() > 0)
+                                    <form method="POST" action="{{ route('mitra.notifications.markAsRead') }}">
+                                        @csrf
+                                        <button type="submit" class="text-sm font-medium text-primary hover:text-primary/80 transition-colors">
+                                            Tandai Semua Dibaca
+                                        </button>
+                                    </form>
+                                @endif
+                                <button @click="showAllNotifModal = false"
+                                    class="text-gray-400 hover:text-gray-600 dark:hover:text-slate-300 p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-slate-700 transition-colors">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        {{-- Modal Body (Scrollable) --}}
+                        <div class="overflow-y-auto flex-1 p-3 space-y-2">
+                            @forelse($mitra->notifications()->latest()->take(20)->get() as $notification)
+                                @php $isUnread = is_null($notification->read_at); @endphp
+                                <a href="{{ $notification->data['url'] ?? '#' }}"
+                                    class="flex items-start gap-4 p-4 rounded-xl border transition-all hover:shadow-sm relative
+                                        {{ $isUnread
+                                            ? 'bg-primary/5 dark:bg-primary/10 border-primary/20 dark:border-primary/30'
+                                            : 'bg-white dark:bg-slate-800/50 border-gray-100 dark:border-slate-700 hover:border-gray-200 dark:hover:border-slate-600' }}">
+
+                                    <div class="rounded-xl w-10 h-10 flex items-center justify-center shrink-0 mt-0.5
+                                        {{ $isUnread ? 'bg-primary/10 text-primary dark:text-primary-400' : 'bg-gray-100 dark:bg-slate-700 text-gray-400 dark:text-slate-500' }}">
+                                        @if(isset($notification->data['icon']) && $notification->data['icon'] == 'currency-dollar')
+                                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                                        @elseif(isset($notification->data['icon']) && $notification->data['icon'] == 'clock')
+                                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                                        @else
+                                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                                        @endif
+                                    </div>
+
+                                    <div class="flex-1 min-w-0">
+                                        <p class="text-sm {{ $isUnread ? 'font-bold text-gray-800 dark:text-slate-100' : 'font-medium text-gray-600 dark:text-slate-300' }}">
+                                            {{ $notification->data['title'] ?? $notification->data['message'] ?? 'Notifikasi' }}
+                                        </p>
+                                        @if(isset($notification->data['title']))
+                                            <p class="text-sm text-gray-500 dark:text-slate-400 mt-0.5 line-clamp-2">
+                                                {{ $notification->data['message'] }}
+                                            </p>
+                                        @endif
+                                        <p class="text-xs text-gray-400 dark:text-slate-500 mt-2 flex items-center gap-1">
+                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                            {{ $notification->created_at->diffForHumans() }}
+                                        </p>
+                                    </div>
+
+                                    @if($isUnread)
+                                        <div class="w-2.5 h-2.5 rounded-full bg-primary absolute top-4 right-4 animate-pulse"></div>
+                                    @endif
+                                </a>
+                            @empty
+                                <div class="flex flex-col items-center justify-center py-16 text-center">
+                                    <div class="w-16 h-16 bg-gray-100 dark:bg-slate-700 rounded-full flex items-center justify-center mb-4 text-gray-300 dark:text-slate-500">
+                                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                                    </div>
+                                    <p class="font-semibold text-gray-700 dark:text-slate-300">Belum ada notifikasi</p>
+                                    <p class="text-sm text-gray-400 dark:text-slate-500 mt-1">Aktivitas terbaru akan muncul di sini.</p>
+                                </div>
+                            @endforelse
                         </div>
                     </div>
-                    <div class="p-6 flex gap-3 border-t border-gray-50 dark:border-slate-700">
-                        <div
-                            class="w-8 h-8 bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 rounded-lg flex items-center justify-center flex-shrink-0">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
-                                stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                            </svg>
-                        </div>
-                        <div>
-                            <p class="text-sm font-bold text-gray-800 dark:text-slate-200">Pembayaran Berhasil</p>
-                            <p class="text-xs text-gray-500 dark:text-slate-400 mt-0.5">Pendapatan Rp 2.500.000 telah ditransfer ke rekening
-                                Anda.</p>
-                            <p class="text-[10px] text-gray-400 dark:text-slate-500 mt-1">Kemarin, 14:20</p>
-                        </div>
-                    </div>
                 </div>
+
             </div>
         </div>
+    </div>
 @endsection

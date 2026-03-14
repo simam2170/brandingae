@@ -41,7 +41,7 @@
                 flex-1
                 bg-[#f7f7f7] dark:bg-slate-900
                 px-6 py-6 md:px-10 md:py-8
-                w-full max-w-7xl mx-auto
+                w-full
                 transition-all duration-300 ease-in-out
                 min-h-[calc(100vh-88px)]
             ">

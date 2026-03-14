@@ -58,15 +58,42 @@
         </button>
 
         <!-- Notifications -->
-        <div x-data="{ showNotifications: false }" class="relative">
+        <div x-data="{ 
+                showNotifications: false,
+                showAllModal: false,
+                readNotifications: JSON.parse(localStorage.getItem('admin_read_notifs') || '[]'),
+                markAsRead(id) {
+                    if (!this.readNotifications.includes(id)) {
+                        this.readNotifications.push(id);
+                        localStorage.setItem('admin_read_notifs', JSON.stringify(this.readNotifications));
+                    }
+                },
+                markAllRead() {
+                    let allIds = [];
+                    @foreach($msg_newOrders as $o) allIds.push('order-{{$o->id}}'); @endforeach
+                    @foreach($msg_pendingWithdrawals as $w) allIds.push('wd-{{$w->id}}'); @endforeach
+                    @foreach($msg_pendingMitras as $m) allIds.push('mitra-{{$m->id}}'); @endforeach
+                    this.readNotifications = allIds;
+                    localStorage.setItem('admin_read_notifs', JSON.stringify(this.readNotifications));
+                },
+                get unreadCount() {
+                    let total = {{ $adminNotificationCount }};
+                    // Instead of full sync logic, we'll just show the badge if total > 0.
+                    // Advanced: subtract read items that are still in the lists from total.
+                    let inListsCount = 0;
+                    @foreach($msg_newOrders as $o) if(this.readNotifications.includes('order-{{$o->id}}')) inListsCount++; @endforeach
+                    @foreach($msg_pendingWithdrawals as $w) if(this.readNotifications.includes('wd-{{$w->id}}')) inListsCount++; @endforeach
+                    @foreach($msg_pendingMitras as $m) if(this.readNotifications.includes('mitra-{{$m->id}}')) inListsCount++; @endforeach
+                    return Math.max(0, total - inListsCount);
+                }
+            }" class="relative">
             <button @click="showNotifications = !showNotifications" @click.away="showNotifications = false"
                 class="relative p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-50 rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500">
-                @if($adminNotificationCount > 0)
-                    <span
+                <template x-if="unreadCount > 0">
+                    <span x-text="unreadCount"
                         class="absolute top-2 right-2 w-4 h-4 rounded-full bg-red-500 ring-2 ring-white text-[10px] text-white flex items-center justify-center font-bold">
-                        {{ $adminNotificationCount }}
                     </span>
-                @endif
+                </template>
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                         d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9">
@@ -80,13 +107,14 @@
                 style="display: none;">
                 <div class="px-4 py-2 border-b border-slate-50 dark:border-slate-700 flex justify-between items-center">
                     <span class="font-semibold text-slate-700 dark:text-slate-200 text-sm">Notifications</span>
-                    <span class="text-xs text-primary-600 dark:text-primary-400 cursor-pointer hover:underline">Mark all
-                        read</span>
+                    <button @click="markAllRead()" type="button" class="text-xs text-primary-600 dark:text-primary-400 cursor-pointer hover:underline focus:outline-none">Mark all
+                        read</button>
                 </div>
                 <div class="max-h-80 overflow-y-auto">
                     {{-- New Orders --}}
                     @foreach($msg_newOrders as $order)
-                        <a href="{{ route('admin.orders.index', ['search' => $order->order_number]) }}"
+                        <a href="{{ route('admin.orders.index', ['search' => $order->order_number]) }}" @click="markAsRead('order-{{ $order->id }}')"
+                            :class="readNotifications.includes('order-{{ $order->id }}') ? 'bg-transparent text-slate-600' : 'bg-primary-50/50 dark:bg-primary-900/10 text-slate-800'"
                             class="block px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors border-b border-slate-50 dark:border-slate-700 last:border-0 relative">
                             <div class="flex gap-3">
                                 <div
@@ -97,7 +125,7 @@
                                     </svg>
                                 </div>
                                 <div>
-                                    <p class="text-sm font-medium text-slate-800 dark:text-slate-200">Pesanan Baru
+                                    <p :class="readNotifications.includes('order-{{ $order->id }}') ? 'font-medium' : 'font-bold'" class="text-sm dark:text-slate-200">Pesanan Baru
                                         #{{ $order->order_number }}</p>
                                     <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Dari:
                                         {{ $order->user->name ?? 'User' }} - {{ $order->created_at->diffForHumans() }}</p>
@@ -108,7 +136,8 @@
 
                     {{-- Pending Withdrawals --}}
                     @foreach($msg_pendingWithdrawals as $withdrawal)
-                        <a href="{{ route('admin.withdrawals.index') }}"
+                        <a href="{{ route('admin.transactions.index', ['tab' => 'withdrawals']) }}" @click="markAsRead('wd-{{ $withdrawal->id }}')"
+                            :class="readNotifications.includes('wd-{{ $withdrawal->id }}') ? 'bg-transparent text-slate-600' : 'bg-primary-50/50 dark:bg-primary-900/10 text-slate-800'"
                             class="block px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors border-b border-slate-50 dark:border-slate-700 last:border-0 relative">
                             <div class="flex gap-3">
                                 <div
@@ -120,7 +149,7 @@
                                     </svg>
                                 </div>
                                 <div>
-                                    <p class="text-sm font-medium text-slate-800 dark:text-slate-200">Request WD: Rp
+                                    <p :class="readNotifications.includes('wd-{{ $withdrawal->id }}') ? 'font-medium' : 'font-bold'" class="text-sm dark:text-slate-200">Request WD: Rp
                                         {{ number_format($withdrawal->amount, 0, ',', '.') }}</p>
                                     <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Mitra:
                                         {{ $withdrawal->mitra->name ?? 'Mitra' }} -
@@ -132,7 +161,8 @@
 
                     {{-- Pending Mitras --}}
                     @foreach($msg_pendingMitras as $mitra)
-                        <a href="{{ route('admin.mitras.index') }}"
+                        <a href="{{ route('admin.mitras.index') }}" @click="markAsRead('mitra-{{ $mitra->id }}')"
+                            :class="readNotifications.includes('mitra-{{ $mitra->id }}') ? 'bg-transparent text-slate-600' : 'bg-primary-50/50 dark:bg-primary-900/10 text-slate-800'"
                             class="block px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors border-b border-slate-50 dark:border-slate-700 last:border-0 relative">
                             <div class="flex gap-3">
                                 <div
@@ -143,7 +173,7 @@
                                     </svg>
                                 </div>
                                 <div>
-                                    <p class="text-sm font-medium text-slate-800 dark:text-slate-200">Request Mitra Baru</p>
+                                    <p :class="readNotifications.includes('mitra-{{ $mitra->id }}') ? 'font-medium' : 'font-bold'" class="text-sm dark:text-slate-200">Request Mitra Baru</p>
                                     <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{{ $mitra->name }}
                                         mendaftar - {{ $mitra->created_at->diffForHumans() }}</p>
                                 </div>
@@ -157,9 +187,128 @@
                         </div>
                     @endif
                 </div>
-                <a href="#"
-                    class="block py-2 text-center text-xs font-medium text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors">View
-                    all notifications</a>
+                <button type="button" @click="showAllModal = true; showNotifications = false"
+                    class="block w-full py-2 text-center text-xs font-medium text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors focus:outline-none">View
+                    all notifications</button>
+            </div>
+
+            <!-- Floating View All Notifications Modal -->
+            <div x-show="showAllModal" style="display: none;" class="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto overflow-x-hidden bg-slate-900/50 backdrop-blur-sm p-4 sm:p-0">
+                <div x-show="showAllModal" @click.away="showAllModal = false"
+                     x-transition:enter="ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95" x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100" x-transition:leave="ease-in duration-200" x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100" x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+                     class="relative w-full max-w-2xl bg-white dark:bg-slate-800 rounded-2xl shadow-2xl border border-slate-100 dark:border-slate-700 overflow-hidden flex flex-col max-h-[85vh]">
+                    
+                    <!-- Modal Header -->
+                    <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-700 flex justify-between items-center bg-slate-50/50 dark:bg-slate-800/50 shrink-0">
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-800 dark:text-white">Semua Notifikasi</h3>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Daftar semua aktivitas yang membutuhkan perhatian Anda</p>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <button @click="markAllRead()" type="button" class="text-sm font-medium text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 transition-colors">
+                                Tandai Semua Dibaca
+                            </button>
+                            <button @click="showAllModal = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition-colors p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Modal Body (Scrollable) -->
+                    <div class="overflow-y-auto flex-1 p-2 sm:p-4 space-y-2">
+                        @if($adminNotificationCount == 0)
+                            <div class="flex flex-col items-center justify-center py-12 text-center">
+                                <div class="w-16 h-16 bg-slate-100 dark:bg-slate-700 rounded-full flex items-center justify-center mb-4 text-slate-400 dark:text-slate-500">
+                                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"></path>
+                                    </svg>
+                                </div>
+                                <h4 class="text-base font-medium text-slate-800 dark:text-slate-200">Belum ada notifikasi baru</h4>
+                                <p class="text-sm text-slate-500 dark:text-slate-400 max-w-sm mt-1">Anda sudah melihat semua aktivitas terbaru. Silakan cek kembali nanti.</p>
+                            </div>
+                        @else
+
+                            {{-- Orders --}}
+                            @foreach($msg_newOrders as $order)
+                                <a href="{{ route('admin.orders.index', ['search' => $order->order_number]) }}" @click="markAsRead('order-{{ $order->id }}')"
+                                    :class="readNotifications.includes('order-{{ $order->id }}') ? 'bg-white dark:bg-slate-800 border-slate-100 dark:border-slate-700' : 'bg-primary-50/40 dark:bg-primary-900/10 border-primary-100 dark:border-primary-800/30'"
+                                    class="flex items-start gap-4 p-4 rounded-xl border transition-all hover:shadow-md group relative">
+                                    <div class="bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 rounded-full w-10 h-10 flex items-center justify-center shrink-0 mt-0.5">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                                        </svg>
+                                    </div>
+                                    <div class="flex-1 min-w-0">
+                                        <p :class="readNotifications.includes('order-{{ $order->id }}') ? 'font-medium' : 'font-bold'" class="text-slate-800 dark:text-slate-100 truncate">
+                                            Pesanan Baru: #{{ $order->order_number }}
+                                        </p>
+                                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">
+                                            Pelanggan <strong>{{ $order->user->name ?? 'User' }}</strong> telah membuat pesanan baru dan menunggu konfirmasi.
+                                        </p>
+                                        <p class="text-xs text-slate-400 dark:text-slate-500 mt-2 flex items-center gap-1.5">
+                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                            {{ $order->created_at->diffForHumans() }}
+                                        </p>
+                                    </div>
+                                    <div x-show="!readNotifications.includes('order-{{ $order->id }}')" class="w-2.5 h-2.5 rounded-full bg-primary-500 absolute top-4 right-4 animate-pulse"></div>
+                                </a>
+                            @endforeach
+
+                            {{-- Withdrawals --}}
+                            @foreach($msg_pendingWithdrawals as $withdrawal)
+                                <a href="{{ route('admin.transactions.index', ['tab' => 'withdrawals']) }}" @click="markAsRead('wd-{{ $withdrawal->id }}')"
+                                    :class="readNotifications.includes('wd-{{ $withdrawal->id }}') ? 'bg-white dark:bg-slate-800 border-slate-100 dark:border-slate-700' : 'bg-orange-50/40 dark:bg-orange-900/10 border-orange-100 dark:border-orange-800/30'"
+                                    class="flex items-start gap-4 p-4 rounded-xl border transition-all hover:shadow-md group relative">
+                                    <div class="bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 rounded-full w-10 h-10 flex items-center justify-center shrink-0 mt-0.5">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                        </svg>
+                                    </div>
+                                    <div class="flex-1 min-w-0">
+                                        <p :class="readNotifications.includes('wd-{{ $withdrawal->id }}') ? 'font-medium' : 'font-bold text-orange-800 dark:text-orange-200'" class="text-slate-800 dark:text-slate-100 truncate">
+                                            Request Penarikan (WD)
+                                        </p>
+                                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">
+                                            Mitra <strong>{{ $withdrawal->mitra->name ?? 'Mitra' }}</strong> mengajukan penarikan dana sebesar <strong>Rp {{ number_format($withdrawal->amount, 0, ',', '.') }}</strong>.
+                                        </p>
+                                        <p class="text-xs text-slate-400 dark:text-slate-500 mt-2 flex items-center gap-1.5">
+                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                            {{ $withdrawal->created_at->diffForHumans() }}
+                                        </p>
+                                    </div>
+                                    <div x-show="!readNotifications.includes('wd-{{ $withdrawal->id }}')" class="w-2.5 h-2.5 rounded-full bg-orange-500 absolute top-4 right-4 animate-pulse"></div>
+                                </a>
+                            @endforeach
+
+                            {{-- Mitras --}}
+                            @foreach($msg_pendingMitras as $mitra)
+                                <a href="{{ route('admin.mitras.index') }}" @click="markAsRead('mitra-{{ $mitra->id }}')"
+                                    :class="readNotifications.includes('mitra-{{ $mitra->id }}') ? 'bg-white dark:bg-slate-800 border-slate-100 dark:border-slate-700' : 'bg-yellow-50/40 dark:bg-yellow-900/10 border-yellow-100 dark:border-yellow-800/30'"
+                                    class="flex items-start gap-4 p-4 rounded-xl border transition-all hover:shadow-md group relative">
+                                    <div class="bg-yellow-100 dark:bg-yellow-900/30 text-yellow-600 dark:text-yellow-400 rounded-full w-10 h-10 flex items-center justify-center shrink-0 mt-0.5">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                                        </svg>
+                                    </div>
+                                    <div class="flex-1 min-w-0">
+                                        <p :class="readNotifications.includes('mitra-{{ $mitra->id }}') ? 'font-medium' : 'font-bold text-yellow-800 dark:text-yellow-200'" class="text-slate-800 dark:text-slate-100 truncate">
+                                            Pendaftaran Mitra Baru
+                                        </p>
+                                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">
+                                            <strong>{{ $mitra->name }}</strong> mendaftar sebagai mitra baru dan membutuhkan verifikasi Anda.
+                                        </p>
+                                        <p class="text-xs text-slate-400 dark:text-slate-500 mt-2 flex items-center gap-1.5">
+                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                            {{ $mitra->created_at->diffForHumans() }}
+                                        </p>
+                                    </div>
+                                    <div x-show="!readNotifications.includes('mitra-{{ $mitra->id }}')" class="w-2.5 h-2.5 rounded-full bg-yellow-500 absolute top-4 right-4 animate-pulse"></div>
+                                </a>
+                            @endforeach
+
+                        @endif
+                    </div>
+                </div>
             </div>
         </div>
 

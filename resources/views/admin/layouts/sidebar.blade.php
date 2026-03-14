@@ -70,6 +70,16 @@
             Orders
         </a>
 
+        <!-- Laporan Konten -->
+        <a href="{{ route('admin.order-posts.index') }}"
+            class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors {{ request()->routeIs('admin.order-posts.*') ? 'bg-primary-50 text-primary-700' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900 group' }}">
+            <svg class="w-5 h-5 {{ request()->routeIs('admin.order-posts.*') ? 'text-primary-600' : 'text-slate-400 group-hover:text-slate-500' }} transition-colors"
+                fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.069A1 1 0 0121 8.882v6.236a1 1 0 01-1.447.894L15 14M4 6h8a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V7a1 1 0 011-1z"></path>
+            </svg>
+            Laporan Konten
+        </a>
+
         <!-- Transactions -->
         <a href="{{ route('admin.transactions.index') }}"
             class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors group">

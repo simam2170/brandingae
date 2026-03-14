@@ -15,6 +15,7 @@ class MitraDashboardController extends Controller
 
         $stats = [
             'total_masuk' => \App\Models\Order::where('mitra_id', $mitraId)->count(),
+            'direview' => \App\Models\Order::where('mitra_id', $mitraId)->where('status', 'direview')->count(),
             'diproses' => \App\Models\Order::where('mitra_id', $mitraId)->where('status', 'diproses')->count(),
             'selesai' => \App\Models\Order::where('mitra_id', $mitraId)->where('status', 'selesai')->count(),
             'ditolak' => \App\Models\Order::where('mitra_id', $mitraId)->where('status', 'ditolak')->count(),

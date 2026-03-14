@@ -1,0 +1,241 @@
+[
+    {
+        "id": 1,
+        "nama_layanan": "Jasa Pembuatan Pers Release",
+        "kategori": "Berita",
+        "klasifikasi": "berita",
+        "detail_klasifikasi": {
+            "info": {
+                "platform_target": [
+                    "Portal Berita Online",
+                    "Blog \/ Website"
+                ],
+                "jenis_konten": [
+                    "Politik",
+                    "Lifestyle"
+                ]
+            },
+            "tipe": [],
+            "platform_pricing": {
+                "Portal Berita Online": [
+                    {
+                        "nama": "Publikasi Sosial Media",
+                        "harga": 10000000
+                    }
+                ],
+                "Blog \/ Website": [
+                    {
+                        "nama": "Publikasi Artikel Website",
+                        "harga": 9000000
+                    }
+                ]
+            }
+        }
+    },
+    {
+        "id": 2,
+        "nama_layanan": "Jasa Pembuatan Pemberitaan",
+        "kategori": "Berita",
+        "klasifikasi": "berita",
+        "detail_klasifikasi": {
+            "info": {
+                "platform_target": [
+                    "Portal Berita Online",
+                    "Blog \/ Website"
+                ],
+                "jenis_konten": [
+                    "Politik",
+                    "Gaming",
+                    "Lifestyle",
+                    "Kuliner & FnB"
+                ]
+            },
+            "tipe": [],
+            "platform_pricing": {
+                "Portal Berita Online": [
+                    {
+                        "nama": "Instagram",
+                        "harga": 5000000
+                    },
+                    {
+                        "nama": "Tiktok",
+                        "harga": 7000000
+                    },
+                    {
+                        "nama": "Facebook",
+                        "harga": 5000000
+                    },
+                    {
+                        "nama": "X",
+                        "harga": 4000000
+                    }
+                ],
+                "Blog \/ Website": [
+                    {
+                        "nama": "Artikel Blog",
+                        "harga": 6000000
+                    }
+                ]
+            }
+        }
+    },
+    {
+        "id": 4,
+        "nama_layanan": "Jasa Pembuatan Postingan Feed Sosmed",
+        "kategori": "Sosial Media",
+        "klasifikasi": "sosmed",
+        "detail_klasifikasi": {
+            "info": {
+                "platform": [
+                    "Instagram",
+                    "TikTok",
+                    "Facebook",
+                    "Twitter\/X"
+                ],
+                "jenis_layanan": [
+                    "Politik",
+                    "Kuliner & FnB",
+                    "Lifestyle",
+                    "Gaming"
+                ]
+            },
+            "tipe": [],
+            "platform_pricing": {
+                "Instagram": [
+                    {
+                        "nama": "basic",
+                        "harga": 500000
+                    },
+                    {
+                        "nama": "premium",
+                        "harga": 1000000
+                    }
+                ],
+                "TikTok": [
+                    {
+                        "nama": "basic",
+                        "harga": 700000
+                    },
+                    {
+                        "nama": "premium",
+                        "harga": 1200000
+                    }
+                ],
+                "Facebook": [
+                    {
+                        "nama": "basic",
+                        "harga": 400000
+                    },
+                    {
+                        "nama": "premium",
+                        "harga": 900000
+                    }
+                ],
+                "Twitter\/X": [
+                    {
+                        "nama": "standar",
+                        "harga": 500000
+                    }
+                ]
+            }
+        }
+    },
+    {
+        "id": 5,
+        "nama_layanan": "Jasa Pengiklanan Postingan (Ads Digital)",
+        "kategori": "Ads Digital",
+        "klasifikasi": "ads_digital",
+        "detail_klasifikasi": {
+            "info": {
+                "platform_iklan": [
+                    "Google Ads",
+                    "Meta Ads (Facebook\/Instagram)",
+                    "TikTok Ads"
+                ],
+                "jenis_campaign": [
+                    "Gaming",
+                    "Lifestyle",
+                    "Kuliner & FnB"
+                ]
+            },
+            "tipe": [],
+            "platform_pricing": {
+                "Google Ads": [
+                    {
+                        "nama": "Youtube Ads",
+                        "harga": 1500000
+                    }
+                ],
+                "Meta Ads (Facebook\/Instagram)": [
+                    {
+                        "nama": "Facebook Ads",
+                        "harga": 1000000
+                    },
+                    {
+                        "nama": "Instagram Ads",
+                        "harga": 1600000
+                    }
+                ],
+                "TikTok Ads": [
+                    {
+                        "nama": "Tiktok Ads",
+                        "harga": 1800000
+                    }
+                ]
+            }
+        }
+    },
+    {
+        "id": 6,
+        "nama_layanan": "Jasa Konsultan Bisnis",
+        "kategori": "Consulting",
+        "klasifikasi": "consulting",
+        "detail_klasifikasi": {
+            "info": {
+                "bidang_konsultasi": [
+                    "Branding",
+                    "Business Development",
+                    "Marketing Strategy"
+                ],
+                "format": [
+                    "Gaming",
+                    "Lifestyle",
+                    "Kuliner & FnB"
+                ]
+            },
+            "tipe": [],
+            "platform_pricing": {
+                "Branding": [
+                    {
+                        "nama": "(7 session) 4 meeting & 3 online",
+                        "harga": 7000000
+                    },
+                    {
+                        "nama": "(10 session) 7 meeting & 3 online",
+                        "harga": 9500000
+                    }
+                ],
+                "Business Development": [
+                    {
+                        "nama": "(7 session) 4 meeting & 3 online",
+                        "harga": 8500000
+                    },
+                    {
+                        "nama": "(10 session) 7 meeting & 3 online",
+                        "harga": 11000000
+                    }
+                ],
+                "Marketing Strategy": [
+                    {
+                        "nama": "(7 session) 4 meeting & 3 online",
+                        "harga": 6500000
+                    },
+                    {
+                        "nama": "(10 session) 7 meeting & 3 online",
+                        "harga": 9000000
+                    }
+                ]
+            }
+        }
+    }
+]

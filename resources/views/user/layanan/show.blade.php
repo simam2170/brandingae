@@ -4,75 +4,76 @@
 @section('content')
 
     <div class="mx-auto space-y-8 max-w-7xl" x-data="{
-                                            tab: 'detail',
-                                            pkg: null,
-                                            qty: 1,
-                                            // Use packages passed from controller
-                                            packages: {{ json_encode($packages) }},
-                                            detail_klasifikasi: {{ json_encode($layanan->detail_klasifikasi ?? []) }},
-                                            init() {
-                                                // Select first package by default
-                                                const keys = Object.keys(this.packages);
-                                                if (keys.length > 0) {
-                                                    this.pkg = keys[0];
-                                                }
-                                            },
-                                            formatPrice(value) {
-                                                return 'Rp ' + new Intl.NumberFormat('id-ID').format(value);
-                                            },
-                                            get selectedPkg() {
-                                                return this.packages[this.pkg];
-                                            },
-                                            get subtotal() {
-                                                if (!this.selectedPkg) return 0;
-                                                return this.selectedPkg.price * this.qty;
-                                            },
-                                            async addToCart() {
-                                                if (!this.selectedPkg) return;
+                                                    tab: 'detail',
+                                                    pkg: null,
+                                                    qty: 1,
+                                                    // Use packages passed from controller
+                                                    packages: {{ json_encode($packages) }},
+                                                    detail_klasifikasi: {{ json_encode($layanan->detail_klasifikasi ?? []) }},
+                                                    init() {
+                                                        // Select first package by default
+                                                        const keys = Object.keys(this.packages);
+                                                        if (keys.length > 0) {
+                                                            this.pkg = keys[0];
+                                                        }
+                                                    },
+                                                    formatPrice(value) {
+                                                        return 'Rp ' + new Intl.NumberFormat('id-ID').format(value);
+                                                    },
+                                                    get selectedPkg() {
+                                                        return this.packages[this.pkg];
+                                                    },
+                                                    get subtotal() {
+                                                        if (!this.selectedPkg) return 0;
+                                                        return this.selectedPkg.price * this.qty;
+                                                    },
+                                                    async addToCart() {
+                                                        if (!this.selectedPkg) return;
 
-                                                try {
-                                                    const response = await fetch('{{ route('user.cart.add') }}', {
-                                                        method: 'POST',
-                                                        headers: {
-                                                            'Content-Type': 'application/json',
-                                                            'X-CSRF-TOKEN': '{{ csrf_token() }}'
-                                                        },
-                                                        body: JSON.stringify({
-                                                            layanan_id: {{ $layanan->id }},
-                                                            qty: this.qty,
+                                                        try {
+                                                            const response = await fetch('{{ route('user.cart.add') }}', {
+                                                                method: 'POST',
+                                                                headers: {
+                                                                    'Content-Type': 'application/json',
+                                                                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                                                                },
+                                                                body: JSON.stringify({
+                                                                    layanan_id: {{ $layanan->id }},
+                                                                    qty: this.qty,
+                                                                    pkg: this.pkg,
+                                                                    price: this.selectedPkg.price
+                                                                })
+                                                            });
+
+                                                            if (response.ok) {
+                                                                alert('Layanan berhasil ditambahkan ke keranjang!');
+                                                            } else {
+                                                                alert('Gagal menambahkan ke keranjang. Silakan login terlebih dahulu.');
+                                                            }
+                                                        } catch (error) {
+                                                            console.error('Error adding to cart:', error);
+                                                            alert('Terjadi kesalahan saat menambahkan ke keranjang.');
+                                                        }
+                                                    },
+                                                    buyNow() {
+                                                        if (!this.selectedPkg) return;
+                                                        const item = {
+                                                            id: {{ $layanan->id }},
+                                                            serviceId: {{ $layanan->id }},
+                                                            thumbnail: '{{ $layanan->thumbnail_url }}',
+                                                            mitraId: {{ $layanan->mitra_id }},
+                                                            seller: '{{ addslashes($layanan->mitra->profile->nama_mitra ?? $layanan->mitra->name ?? 'Mitra') }}',
+                                                            name: '{{ addslashes($layanan->nama_layanan) }}',
                                                             pkg: this.pkg,
-                                                            price: this.selectedPkg.price
-                                                        })
-                                                    });
-
-                                                    if (response.ok) {
-                                                        alert('Layanan berhasil ditambahkan ke keranjang!');
-                                                    } else {
-                                                        alert('Gagal menambahkan ke keranjang. Silakan login terlebih dahulu.');
+                                                            pkgLabel: this.selectedPkg.label,
+                                                            price: this.selectedPkg.price,
+                                                            qty: this.qty,
+                                                            checked: true
+                                                        };
+                                                        localStorage.setItem('checkoutItems', JSON.stringify([item]));
+                                                        window.location.href = '{{ route('user.checkout') }}';
                                                     }
-                                                } catch (error) {
-                                                    console.error('Error adding to cart:', error);
-                                                    alert('Terjadi kesalahan saat menambahkan ke keranjang.');
-                                                }
-                                            },
-                                            buyNow() {
-                                                if (!this.selectedPkg) return;
-                                                const item = {
-                                                    id: {{ $layanan->id }},
-                                                    serviceId: {{ $layanan->id }},
-                                                    mitraId: {{ $layanan->mitra_id }},
-                                                    seller: '{{ addslashes($layanan->mitra->profile->nama_mitra ?? $layanan->mitra->name ?? 'Mitra') }}',
-                                                    name: '{{ addslashes($layanan->nama_layanan) }}',
-                                                    pkg: this.pkg,
-                                                    pkgLabel: this.selectedPkg.label,
-                                                    price: this.selectedPkg.price,
-                                                    qty: this.qty,
-                                                    checked: true
-                                                };
-                                                localStorage.setItem('checkoutItems', JSON.stringify([item]));
-                                                window.location.href = '{{ route('user.checkout') }}';
-                                            }
-                                         }">
+                                                 }">
 
         {{-- BREADCRUMB --}}
         <nav class="flex text-sm text-gray-500">
@@ -229,8 +230,8 @@
                                     <button @click="pkg = key; qty = 1"
                                         class="px-4 py-2 text-xs font-semibold transition-all border rounded-full"
                                         :class="pkg === key 
-                                                                                ? 'bg-primary text-white border-primary shadow-md transform scale-105' 
-                                                                                : 'bg-gray-50 text-gray-600 border-gray-200 hover:border-gray-300 hover:bg-gray-100'">
+                                                                                        ? 'bg-primary text-white border-primary shadow-md transform scale-105' 
+                                                                                        : 'bg-gray-50 text-gray-600 border-gray-200 hover:border-gray-300 hover:bg-gray-100'">
                                         <span x-text="package.label"></span>
                                     </button>
                                 </template>

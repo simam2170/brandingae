@@ -58,7 +58,7 @@
                             ['id' => 'tiktok', 'label' => 'TikTok', 'icon' => '<path d="M21 8.6a5.5 5.5 0 01-4.8-2.8v8.3a6.1 6.1 0 11-5.3-6v3.3a2.9 2.9 0 102.1 2.8V2h3.2a5.5 5.5 0 005.8 5.6z" />', 'color' => 'text-gray-900', 'bg' => 'bg-gray-100'],
                             ['id' => 'youtube', 'label' => 'YouTube', 'icon' => '<path d="M23.5 6.2s-.2-1.6-.8-2.3c-.7-.8-1.4-.8-1.8-.9C18.3 2.8 12 2.8 12 2.8h0s-6.3 0-8.9.2c-.4 0-1.1.1-1.8.9C.7 4.6.5 6.2.5 6.2S.3 8.1.3 10v1.9c0 1.9.2 3.8.2 3.8s.2 1.6.8 2.3c.7.8 1.6.8 2 .9 1.5.1 8.7.2 8.7.2s6.3 0 8.9-.2c.4 0 1.1-.1 1.8-.9.6-.7.8-2.3.8-2.3s.2-1.9.2-3.8V10c0-1.9-.2-3.8-.2-3.8zM9.75 14.7V7.3l6.2 3.7-6.2 3.7z" />', 'color' => 'text-red-600', 'bg' => 'bg-red-50'],
                             ['id' => 'facebook', 'label' => 'Facebook', 'icon' => '<path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>', 'color' => 'text-blue-600', 'bg' => 'bg-blue-50', 'isStroke' => true],
-                            ['id' => 'website', 'label' => 'Website', 'icon' => '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9-9c1.657 0 3 2.239 3 5s-1.343 5-3 5m0-10c-1.657 0-3 2.239-3 5s1.343 5 3 5m-9 0a9 9 0 010-18" />', 'color' => 'text-blue-600', 'bg' => 'bg-blue-50', 'isStroke' => true],
+                            ['id' => 'website', 'label' => 'Website', 'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0 1 12 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 0 1 3 12c0-1.605.42-3.113 1.157-4.418" />', 'color' => 'text-blue-600', 'bg' => 'bg-blue-50', 'isStroke' => true],
                         ];
                     @endphp
 
@@ -66,7 +66,7 @@
                         <div class="flex flex-wrap items-center justify-center gap-4 mt-6">
                             @foreach($socials as $social)
                                 @php 
-                                    $link = $mitra->profile->{$social['id']} ?? null;
+                                                                $link = $mitra->profile->{$social['id']} ?? null;
                                     $followers = $mitra->profile->{$social['id'] . '_followers'} ?? null;
                                 @endphp
                                 @if($link)
@@ -105,7 +105,7 @@
                     <p class="text-sm leading-relaxed text-gray-600">
                         {{ $mitra->profile->deskripsi ?? 'Penyedia layanan branding dan digital marketing profesional.' }}
                     </p>
-                    
+
                     @if($mitra->bidangUsaha && $mitra->bidangUsaha->count() > 0)
                         <div class="mt-4 flex flex-wrap gap-2">
                             @foreach($mitra->bidangUsaha as $usaha)
@@ -134,7 +134,7 @@
             {{-- RIGHT COLUMN: TABS (SERVICES, PORTFOLIO, REVIEWS) --}}
             <div class="lg:col-span-2 shadow-sm rounded-3xl bg-white border border-gray-100 overflow-hidden" 
                  x-data="{ activeTab: 'layanan' }">
-                
+
                 {{-- TAB NAVIGATION --}}
                 <div class="flex items-center gap-8 px-8 border-b border-gray-100 bg-gray-50/50">
                     <button @click="activeTab = 'layanan'" 
@@ -159,7 +159,7 @@
 
                 {{-- TAB CONTENT --}}
                 <div class="p-8">
-                    
+
                     {{-- TAB 1: LAYANAN --}}
                     <div x-show="activeTab === 'layanan'" x-transition:enter="transition ease-out duration-300 transform opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0 text-gray-800">
                         <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -212,18 +212,18 @@
                             prev() { this.currentIndex = (this.currentIndex - 1 + this.activeWorks.length) % this.activeWorks.length }
                          }" 
                          style="display: none;">
-                        
+
                         @if($portfolio->count() > 0)
                             <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
                                 @foreach($portfolio as $item)
                                     <div @click="openModal = true; activeWorks = {{ Js::from($item->works) }}; currentIndex = 0; activeTitle = {{ Js::from($item->layanan->nama_layanan) }}; activeAvgRating = {{ Js::from(number_format($item->avg_rating, 1)) }}"
                                          class="group cursor-pointer relative aspect-square bg-white rounded-[2.5rem] overflow-hidden border border-gray-100 shadow-sm hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
-                                        
+
                                         {{-- Service Thumbnail as cover --}}
                                         <img src="{{ $item->layanan->thumbnail_url }}" 
                                              alt="{{ $item->layanan->nama_layanan }}"
                                              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                                        
+
                                         {{-- Elite Floating Badge --}}
                                         <div class="absolute top-4 right-4 px-4 py-2 bg-white/90 backdrop-blur-md rounded-2xl shadow-lg border border-white/50 z-10 flex flex-col items-center">
                                             <span class="text-[14px] font-black text-gray-900 leading-none">{{ $item->total_works }}</span>
@@ -234,7 +234,7 @@
                                         <div class="absolute inset-x-0 bottom-0 p-6 bg-gradient-to-t from-black/90 via-black/40 to-transparent flex flex-col justify-end">
                                             <p class="text-[10px] font-bold text-indigo-300 uppercase tracking-[0.2em] mb-1">{{ $item->layanan->kategori }}</p>
                                             <h4 class="text-white font-black text-lg leading-tight line-clamp-1 mb-3">{{ $item->layanan->nama_layanan }}</h4>
-                                            
+
                                             <div class="pt-4 border-t border-white/10 flex items-center justify-between">
                                                 <div class="flex items-center gap-1.5 px-3 py-1 bg-white/10 backdrop-blur-md rounded-full border border-white/20">
                                                     <div class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></div>
@@ -256,7 +256,7 @@
                             <div x-show="openModal" class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/95 backdrop-blur-xl" 
                                  @click.away="openModal = false" x-transition style="display: none;">
                                 <div class="relative max-w-6xl w-full bg-white rounded-[3rem] overflow-hidden shadow-2xl flex flex-col lg:flex-row h-[90vh] lg:h-auto">
-                                    
+
                                     {{-- LEFT: Gallery/Carousel --}}
                                     <div class="lg:w-2/3 bg-gray-100 flex items-center justify-center relative p-6">
                                         {{-- Image Counter --}}
@@ -290,7 +290,7 @@
                                     <div class="lg:w-1/3 p-10 flex flex-col bg-white overflow-y-auto">
                                         <span class="text-xs font-black text-indigo-600 uppercase tracking-[0.3em] mb-4">Galeri Layanan</span>
                                         <h4 class="text-3xl font-black text-gray-900 mb-6 leading-[1.1]" x-text="activeTitle"></h4>
-                                        
+
                                         {{-- Rating Summary for this item --}}
                                         <div class="p-6 bg-indigo-50/50 rounded-[2rem] border border-indigo-100 mb-8 items-center justify-center text-center">
                                             <p class="text-[10px] font-black text-indigo-400 uppercase tracking-widest mb-2">Rating Rata-rata</p>
@@ -339,7 +339,7 @@
                     {{-- TAB 3: REVIEWS --}}
                     <div x-show="activeTab === 'reviews'" x-transition:enter="transition ease-out duration-300 transform opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0" style="display: none;">
                         @php 
-                            $allReviews = $mitra->layanan->flatMap->reviews->sortByDesc('created_at'); 
+                                                        $allReviews = $mitra->layanan->flatMap->reviews->sortByDesc('created_at');
                             $avgRating = $allReviews->avg('rating') ?? 0;
                             $count = $allReviews->count();
                         @endphp
@@ -350,16 +350,16 @@
                                 <div class="text-center md:border-r md:border-gray-200 md:pr-10">
                                     <div class="text-6xl font-black text-gray-900 mb-2">{{ number_format($avgRating, 1) }}</div>
                                     <div class="flex justify-center text-yellow-500 mb-2">
-                                        @for($i=1; $i<=5; $i++)
+                                        @for($i = 1; $i <= 5; $i++)
                                             <svg class="w-5 h-5 {{ $i <= round($avgRating) ? 'fill-current' : 'text-gray-200' }}" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
                                         @endfor
                                     </div>
                                     <div class="text-xs font-bold text-gray-400 uppercase tracking-widest">{{ $count }} Total Ulasan</div>
                                 </div>
                                 <div class="flex-1 space-y-2 w-full max-w-xs">
-                                    @for($s=5; $s>=1; $s--)
+                                    @for($s = 5; $s >= 1; $s--)
                                         @php 
-                                            $sCount = $allReviews->where('rating', $s)->count(); 
+                                                                                $sCount = $allReviews->where('rating', $s)->count();
                                             $pct = $count > 0 ? ($sCount / $count) * 100 : 0;
                                         @endphp
                                         <div class="flex items-center gap-4">
@@ -398,16 +398,16 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        
+
                                         <div class="ml-16 p-6 bg-white border border-gray-100 rounded-[2rem] shadow-sm relative group-hover:shadow-md transition-all duration-300">
                                             {{-- Triangle Pointer --}}
                                             <div class="absolute -top-2 left-6 w-4 h-4 bg-white border-l border-t border-gray-100 rotate-45"></div>
-                                            
+
                                             <div class="mb-4 flex items-center gap-2 px-3 py-1.5 bg-gray-50 rounded-xl border border-gray-100 w-fit">
                                                 <span class="text-[9px] font-black text-gray-400 uppercase tracking-tighter">Membeli:</span>
                                                 <span class="text-[10px] font-bold text-gray-700">{{ $rev->layanan->nama_layanan }}</span>
                                             </div>
-                                            
+
                                             <p class="text-sm text-gray-700 leading-relaxed font-medium">
                                                 {{ $rev->review }}
                                             </p>

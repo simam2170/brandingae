@@ -14,13 +14,20 @@
             <div class="flex items-center gap-2 bg-white p-1 rounded-xl shadow-sm border border-gray-100 overflow-x-auto">
                 <button @click="activeStatus = 'semua'"
                     :class="activeStatus === 'semua' ? 'bg-primary text-white' : 'text-gray-500 hover:bg-gray-50'"
-                    class="px-4 py-1.5 rounded-lg text-sm font-bold transition-all">Semua</button>
+                    class="px-4 py-1.5 rounded-lg text-sm font-bold transition-all whitespace-nowrap">Semua</button>
+                <button @click="activeStatus = 'direview'"
+                    :class="activeStatus === 'direview' ? 'bg-primary text-white' : 'text-gray-500 hover:bg-gray-50'"
+                    class="px-4 py-1.5 rounded-lg text-sm font-bold transition-all whitespace-nowrap">Menunggu
+                    Review</button>
                 <button @click="activeStatus = 'diproses'"
                     :class="activeStatus === 'diproses' ? 'bg-primary text-white' : 'text-gray-500 hover:bg-gray-50'"
-                    class="px-4 py-1.5 rounded-lg text-sm font-bold transition-all">Diproses</button>
+                    class="px-4 py-1.5 rounded-lg text-sm font-bold transition-all whitespace-nowrap">Diproses</button>
                 <button @click="activeStatus = 'selesai'"
                     :class="activeStatus === 'selesai' ? 'bg-primary text-white' : 'text-gray-500 hover:bg-gray-50'"
-                    class="px-4 py-1.5 rounded-lg text-sm font-bold transition-all">Selesai</button>
+                    class="px-4 py-1.5 rounded-lg text-sm font-bold transition-all whitespace-nowrap">Selesai</button>
+                <button @click="activeStatus = 'ditolak'"
+                    :class="activeStatus === 'ditolak' ? 'bg-primary text-white' : 'text-gray-500 hover:bg-gray-50'"
+                    class="px-4 py-1.5 rounded-lg text-sm font-bold transition-all whitespace-nowrap">Ditolak</button>
             </div>
         </div>
 
@@ -51,7 +58,8 @@
                                 <td class="px-6 py-4">
                                     <h4 class="font-bold text-gray-800">{{ $order->layanan->nama_layanan ?? 'N/A' }}</h4>
                                     <p class="text-xs text-gray-500 truncate max-w-xs mt-0.5">
-                                        {{ Str::limit($order->catatan ?? '', 50) }}</p>
+                                        {{ Str::limit($order->catatan ?? '', 50) }}
+                                    </p>
                                 </td>
                                 <td class="px-6 py-4">
                                     @foreach($order->items as $item)

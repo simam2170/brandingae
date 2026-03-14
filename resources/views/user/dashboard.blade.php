@@ -80,48 +80,56 @@
         </style>
 
         {{-- REVISED BANNER SECTION --}}
+        @php
+            $politikId = $bidangUsaha->firstWhere('nama', 'Politik')?->id;
+            $gayaHidupId = $bidangUsaha->firstWhere('nama', 'Gaya Hidup')?->id;
+            $kulinerId = $bidangUsaha->firstWhere('nama', 'Kuliner')?->id;
+            $gameId = $bidangUsaha->firstWhere('nama', 'Gaming')?->id;
+        @endphp
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 h-auto lg:h-[450px]">
             {{-- MAIN CAROUSEL (2/3 width) --}}
             <div x-data="{ 
                                                                                                                                                                 activeSlide: 0,
                                                                                                                                                                 slides: [
-                                                                                                                                                                    {
-                                                                                                                                                                        title: 'Branding Politik & Personal Branding',
-                                                                                                                                                                        desc: 'Bangun citra kepemimpinan yang kuat dan terpercaya untuk masa depan.',
-                                                                                                                                                                        price: 'Layanan Eksklusif',
-                                                                                                                                                                        discount: 'Konsultasi Sekarang',
-                                                                                                                                                                        img: 'https://images.unsplash.com/photo-1577962917302-cd874c4e31d2?auto=format&fit=crop&q=80&w=1200',
-                                                                                                                                                                        cta: 'Pelajari Selengkapnya',
-                                                                                                                                                                        features: ['Strategi Kemenangan', 'Manajemen Reputasi']
-                                                                                                                                                                    },
-                                                                                                                                                                    {
-                                                                                                                                                                        title: 'Gaya Hidup & Fashion Branding',
-                                                                                                                                                                        desc: 'Ciptakan tren dan koneksi emosional melalui identitas visual yang estetik.',
-                                                                                                                                                                        price: 'Mulai dari Rp5jt',
-                                                                                                                                                                        discount: 'Diskon 15%',
-                                                                                                                                                                        img: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&q=80&w=1200',
-                                                                                                                                                                        cta: 'Lihat Portfolio',
-                                                                                                                                                                        features: ['Visual Lookbook', 'Influencer Kit']
-                                                                                                                                                                    },
-                                                                                                                                                                    {
-                                                                                                                                                                        title: 'Kuliner & F&B Branding',
-                                                                                                                                                                        desc: 'Buat brand kuliner Anda menggugah selera dengan kemasan dan identitas ikonik.',
-                                                                                                                                                                        price: 'Paket Komplit',
-                                                                                                                                                                        discount: 'Rp2.500.200',
-                                                                                                                                                                        img: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&q=80&w=1200',
-                                                                                                                                                                        cta: 'Pesan Paket',
-                                                                                                                                                                        features: ['Food Photography', 'Menu Design']
-                                                                                                                                                                    },
-                                                                                                                                                                    {
-                                                                                                                                                                        title: 'Gaming & E-Sports Branding',
-                                                                                                                                                                        desc: 'Tampil dominan di dunia digital dengan identitas gaming yang dinamis.',
-                                                                                                                                                                        price: 'Streamer Pack',
-                                                                                                                                                                        discount: 'Mulai Rp850rb',
-                                                                                                                                                                        img: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&q=80&w=1200',
-                                                                                                                                                                        cta: 'Cek Layanan',
-                                                                                                                                                                        features: ['Overlay Custom', 'Motion Graphics']
-                                                                                                                                                                    }
-                                                                                                                                                                ],
+                                                                                                                                                                     {
+                                                                                                                                                                         title: 'Branding Politik & Personal Branding',
+                                                                                                                                                                         desc: 'Bangun citra kepemimpinan yang kuat dan terpercaya untuk masa depan.',
+                                                                                                                                                                         price: 'Layanan Eksklusif',
+                                                                                                                                                                         discount: 'Konsultasi Sekarang',
+                                                                                                                                                                         img: 'https://images.unsplash.com/photo-1577962917302-cd874c4e31d2?auto=format&fit=crop&q=80&w=1200',
+                                                                                                                                                                         cta: 'Pelajari Selengkapnya',
+                                                                                                                                                                         features: ['Strategi Kemenangan', 'Manajemen Reputasi'],
+                                                                                                                                                                         q: 'politik'
+                                                                                                                                                                     },
+                                                                                                                                                                     {
+                                                                                                                                                                         title: 'Gaya Hidup & Fashion Branding',
+                                                                                                                                                                         desc: 'Ciptakan tren dan koneksi emosional melalui identitas visual yang estetik.',
+                                                                                            
+                                                                                                                                                                         img: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&q=80&w=1200',
+                                                                                                                                                                         cta: 'Cari Layanan',
+                                                                                                                                                                         features: ['Visual Lookbook', 'Influencer Kit'],
+                                                                                                                                                                         q: 'lifestyle'
+                                                                                                                                                                     },
+                                                                                                                                                                     {
+                                                                                                                                                                         title: 'Kuliner & F&B Branding',
+                                                                                                                                                                         desc: 'Buat brand kuliner Anda menggugah selera dengan kemasan dan identitas ikonik.',
+                                                                                                                                                                         price: 'Paket Komplit',
+                                                                                                                                                                        
+                                                                                                                                                                         img: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&q=80&w=1200',
+                                                                                                                                                                         cta: 'Pesan Paket',
+                                                                                                                                                                         features: ['Food Photography', 'Menu Design'],
+                                                                                                                                                                         q: 'Kuliner & F&B'
+                                                                                                                                                                     },
+                                                                                                                                                                     {
+                                                                                                                                                                         title: 'Gaming & E-Sports Branding',
+                                                                                                                                                                         desc: 'Tampil dominan di dunia digital dengan identitas gaming yang dinamis.',
+                                                                                                                                                                        
+                                                                                                                                                                         img: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&q=80&w=1200',
+                                                                                                                                                                         cta: 'Cek Layanan',
+                                                                                                                                                                         features: ['Overlay Custom', 'Motion Graphics'],
+                                                                                                                                                                         q: 'gaming'
+                                                                                                                                                                     }
+                                                                                                                                                                 ],
                                                                                                                                                                 next() { this.activeSlide = (this.activeSlide + 1) % this.slides.length },
                                                                                                                                                                 prev() { this.activeSlide = (this.activeSlide - 1 + this.slides.length) % this.slides.length },
                                                                                                                                                                 startAutoplay() { setInterval(() => this.next(), 6000) }
@@ -181,7 +189,7 @@
                                 <p class="text-2xl lg:text-3xl font-black text-accent-400" x-text="slide.discount"></p>
                             </div>
 
-                            <a href="#"
+                            <a :href="`{{ route('search') }}?q=${slide.q}`"
                                 class="inline-flex items-center justify-center px-8 py-3 bg-white text-gray-900 rounded-xl font-bold text-sm transition-all hover:bg-primary hover:text-white group/btn w-fit">
                                 <span x-text="slide.cta"></span>
                                 <svg xmlns="http://www.w3.org/2000/svg"
@@ -227,7 +235,7 @@
             {{-- SUB BANNERS (2x2 Grid) --}}
             <div class="grid grid-cols-2 gap-4 lg:col-span-1 h-auto lg:h-full">
                 <!-- Banner 1: Berita -->
-                <div
+                <a href="{{ route('search', ['q' => 'Berita']) }}"
                     class="relative rounded-2xl overflow-hidden group cursor-pointer bg-slate-900 aspect-square lg:aspect-auto">
                     <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&q=80&w=600"
                         class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-50">
@@ -248,9 +256,9 @@
                             </div>
                         </div>
                     </div>
-                </div>
+                </a>
                 <!-- Banner 2: Branding Sosmed -->
-                <div
+                <a href="{{ route('search', ['q' => 'Sosial Media']) }}"
                     class="relative rounded-2xl overflow-hidden group cursor-pointer bg-purple-900 aspect-square lg:aspect-auto">
                     <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&q=80&w=600"
                         class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-50">
@@ -271,9 +279,9 @@
                             </div>
                         </div>
                     </div>
-                </div>
+                </a>
                 <!-- Banner 3: Ads Digital -->
-                <div
+                <a href="{{ route('search', ['q' => 'Ads Digital']) }}"
                     class="relative rounded-2xl overflow-hidden group cursor-pointer bg-emerald-900 aspect-square lg:aspect-auto">
                     <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=600"
                         class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-50">
@@ -294,9 +302,9 @@
                             </div>
                         </div>
                     </div>
-                </div>
+                </a>
                 <!-- Banner 4: Consulting -->
-                <div
+                <a href="{{ route('search', ['q' => 'Consulting']) }}"
                     class="relative rounded-2xl overflow-hidden group cursor-pointer bg-amber-900 aspect-square lg:aspect-auto">
                     <img src="https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&q=80&w=600"
                         class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-50">
@@ -317,7 +325,7 @@
                             </div>
                         </div>
                     </div>
-                </div>
+                </a>
             </div>
         </div>
 
@@ -369,12 +377,23 @@
                     class="px-4 py-1.5 rounded-full text-xs font-bold transition-all border {{ !request('bidang_usaha') ? 'bg-primary text-white border-primary shadow-md shadow-primary/20' : 'bg-white dark:bg-slate-800 border-gray-200 dark:border-slate-700 text-gray-600 dark:text-slate-400 hover:border-primary hover:text-primary' }}">
                     Semua
                 </a>
-                @foreach($bidangUsaha as $usaha)
-                    <a href="{{ route('search', ['bidang_usaha' => $usaha->id]) }}"
-                        class="px-4 py-1.5 rounded-full text-xs font-bold transition-all border {{ request('bidang_usaha') == $usaha->id ? 'bg-primary text-white border-primary shadow-md shadow-primary/20' : 'bg-white dark:bg-slate-800 border-gray-200 dark:border-slate-700 text-gray-600 dark:text-slate-400 hover:border-primary hover:text-primary' }}">
-                        {{ $usaha->nama }}
-                    </a>
-                @endforeach
+    
+                <a href="{{ route('search', ['q' => 'politik']) }}"
+                        class="px-4 py-1.5 rounded-full text-xs font-bold transition-all border bg-primary text-white border-primary shadow-md shadow-primary/20' : 'bg-white dark:bg-slate-800 border-gray-200 dark:border-slate-700 text-gray-600 dark:text-slate-400 hover:border-primary hover:text-primary' }}">
+                        Politik 
+                </a>
+                <a href="{{ route('search', ['q' => 'gaming']) }}"
+                        class="px-4 py-1.5 rounded-full text-xs font-bold transition-all border bg-primary text-white border-primary shadow-md shadow-primary/20' : 'bg-white dark:bg-slate-800 border-gray-200 dark:border-slate-700 text-gray-600 dark:text-slate-400 hover:border-primary hover:text-primary' }}">    
+                        Gaming  
+                </a>
+                <a href="{{ route('search', ['q' => 'lifestyle']) }}"
+                        class="px-4 py-1.5 rounded-full text-xs font-bold transition-all border bg-primary text-white border-primary shadow-md shadow-primary/20' : 'bg-white dark:bg-slate-800 border-gray-200 dark:border-slate-700 text-gray-600 dark:text-slate-400 hover:border-primary hover:text-primary' }}">
+                        Lifestyle
+                </a>
+                <a href="{{ route('search', ['q' => 'kuliner']) }}"
+                        class="px-4 py-1.5 rounded-full text-xs font-bold transition-all border bg-primary text-white border-primary shadow-md shadow-primary/20' : 'bg-white dark:bg-slate-800 border-gray-200 dark:border-slate-700 text-gray-600 dark:text-slate-400 hover:border-primary hover:text-primary' }}">    
+                        Kuliner
+                </a>
             </div>
         </div>
 
@@ -490,8 +509,6 @@
                                     <span
                                         class="text-[10px] items-center uppercase font-black tracking-widest text-gray-400 dark:text-slate-500">Mulai
                                         dari</span>
-                                    <span class="text-sm font-black text-gray-900 dark:text-slate-100">Rp
-                                        {{ number_format($service->harga, 0, ',', '.') }}</span>
                                 </div>
                             </div>
                             <a href="{{ route('user.layanan.show', $service->id) }}" class="absolute inset-0 z-10"></a>
@@ -598,8 +615,6 @@
                                         <div class="mt-auto pt-3 border-t border-gray-50 dark:border-slate-700 flex flex-col">
                                             <span class="text-[9px] text-gray-400 dark:text-slate-500 font-black uppercase tracking-widest italic">Mulai
                                                 dari</span>
-                                            <span class="text-sm font-black text-gray-900 dark:text-slate-100">Rp
-                                                {{ number_format($service->harga, 0, ',', '.') }}</span>
                                         </div>
                                         <a href="{{ route('user.layanan.show', $service->id) }}" class="absolute inset-0 z-10"></a>
                                     </div>

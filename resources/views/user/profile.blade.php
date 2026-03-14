@@ -100,58 +100,50 @@
 
                 <!-- SECTION 1: INFORMASI USER -->
                 <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-                    <div class="px-6 py-4 border-b border-gray-50 bg-gray-50/50 flex items-center justify-between">
-                        <div>
-                            <h2 class="text-lg font-bold text-gray-900">Informasi Pribadi</h2>
-                            <p class="text-gray-500 text-xs mt-1">Detail data diri kamu yang terlihat oleh publik.</p>
-                        </div>
-                        <!-- Read-only Email Badge -->
-                         <div class="hidden md:flex items-center gap-2 px-3 py-1.5 bg-blue-50 text-blue-700 rounded-lg text-xs font-medium">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
-                                <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
-                                <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
-                            </svg>
-                            {{ $user->email }}
-                        </div>
+                    <div class="px-6 py-4 border-b border-gray-100 bg-gray-50/60">
+                        <h2 class="text-lg font-bold text-gray-900">Informasi Pribadi</h2>
+                        <p class="text-gray-500 text-xs mt-1">Detail data diri kamu yang terlihat oleh publik.</p>
                     </div>
 
                     <div class="p-6 md:p-8 space-y-6">
+                        <!-- Row 1: Nama Lengkap + Email -->
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            
-                            <!-- Username -->
                             <div class="space-y-2">
-                                <label class="text-sm font-bold text-gray-700">Nama Lengkap</label>
+                                <label class="block text-sm font-semibold text-gray-700">Nama Lengkap</label>
                                 <input type="text" name="name" value="{{ old('name', $user->profile->nama_user ?? $user->name) }}" required {{ $isReadOnly ? 'readonly' : '' }}
-                                    class="w-full px-4 py-3 rounded-xl border border-gray-200 text-gray-900 font-medium focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all placeholder-gray-400 {{ $isReadOnly ? 'bg-gray-50' : '' }}">
+                                    class="w-full px-4 py-3 rounded-xl border border-gray-200 text-gray-900 font-medium focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all placeholder-gray-400 {{ $isReadOnly ? 'bg-gray-50 cursor-default' : 'bg-white' }}">
                             </div>
 
-                            <!-- No WhatsApp -->
                             <div class="space-y-2">
-                                <label class="text-sm font-bold text-gray-700">No. WhatsApp</label>
-                                <div class="relative">
-                                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                                        <span class="text-gray-400 font-bold">+62</span>
-                                    </div>
-                                    <input type="tel" name="phone" value="{{ old('phone', $user->profile->handphone ?? $user->whatsapp) }}" {{ $isReadOnly ? 'readonly' : '' }}
-                                        class="w-full pl-14 pr-4 py-3 rounded-xl border border-gray-200 text-gray-900 font-medium focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all placeholder-gray-400 {{ $isReadOnly ? 'bg-gray-50' : '' }}" placeholder="812-3456-7890">
-                                </div>
+                                <label class="block text-sm font-semibold text-gray-700">Email</label>
+                                <input type="email" name="email" value="{{ old('email', $user->email) }}" {{ $isReadOnly ? 'readonly' : '' }}
+                                    class="w-full px-4 py-3 rounded-xl border border-gray-200 text-gray-900 font-medium focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all placeholder-gray-400 {{ $isReadOnly ? 'bg-gray-50 cursor-default' : 'bg-white' }}">
                             </div>
+                        </div>
 
-                            <!-- Bio -->
-                            <div class="space-y-2 md:col-span-2">
-                                <label class="text-sm font-bold text-gray-700">Bio / Deskripsi Profil</label>
-                                <textarea name="bio" rows="4" {{ $isReadOnly ? 'readonly' : '' }}
-                                    class="w-full px-4 py-3 rounded-xl border border-gray-200 text-gray-900 font-medium focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all placeholder-gray-400 {{ $isReadOnly ? 'bg-gray-50' : '' }}"
-                                    placeholder="Ceritakan sedikit tentang Anda, pengalaman, atau layanan yang Anda butuhkan...">{{ old('bio', $user->profile->deskripsi_user ?? $user->bio) }}</textarea>
-                                <div class="flex justify-between items-center mt-1">
-                                    <p class="text-xs text-gray-400">Ceritakan diri Anda agar Mitra lebih mengenal Anda.</p>
-                                    <p class="text-xs text-gray-400">Max. 1000 karakter</p>
-                                </div>
+                        <!-- Row 2: No. WhatsApp -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <label class="block text-sm font-semibold text-gray-700">No. WhatsApp</label>
+                                <input type="tel" name="phone" value="{{ old('phone', $user->profile->handphone ?? $user->whatsapp) }}" {{ $isReadOnly ? 'readonly' : '' }}
+                                    class="w-full px-4 py-3 rounded-xl border border-gray-200 text-gray-900 font-medium focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all placeholder-gray-400 {{ $isReadOnly ? 'bg-gray-50 cursor-default' : 'bg-white' }}" placeholder="0812-3456-7890">
                             </div>
+                        </div>
 
+                        <!-- Row 3: Bio -->
+                        <div class="space-y-2">
+                            <label class="block text-sm font-semibold text-gray-700">Bio / Deskripsi Profil</label>
+                            <textarea name="bio" rows="4" {{ $isReadOnly ? 'readonly' : '' }}
+                                class="w-full px-4 py-3 rounded-xl border border-gray-200 text-gray-900 font-medium focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all placeholder-gray-400 {{ $isReadOnly ? 'bg-gray-50 cursor-default' : 'bg-white' }}"
+                                placeholder="Ceritakan sedikit tentang Anda, pengalaman, atau layanan yang Anda butuhkan...">{{ old('bio', $user->profile->deskripsi_user ?? $user->bio) }}</textarea>
+                            <div class="flex justify-between items-center">
+                                <p class="text-xs text-gray-400">Ceritakan diri Anda agar Mitra lebih mengenal Anda.</p>
+                                <p class="text-xs text-gray-400">Max. 1000 karakter</p>
+                            </div>
                         </div>
                     </div>
                 </div>
+
 
                 <!-- SECTION 2: KATEGORI BIDANG (MULTI-SELECT) -->
                 <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
